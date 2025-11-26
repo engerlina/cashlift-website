@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailCapture from '../components/react/EmailCapture';
+
+const values = [
+  {
+    title: 'Customer First',
+    description: 'Everything we build starts with our customers\' needs.',
+    icon: 'heart'
+  },
+  {
+    title: 'Move Fast',
+    description: 'We ship quickly and iterate based on real feedback.',
+    icon: 'bolt'
+  },
+  {
+    title: 'Be Transparent',
+    description: 'Open communication, clear expectations, honest feedback.',
+    icon: 'eye'
+  },
+  {
+    title: 'Own It',
+    description: 'We take responsibility and see things through.',
+    icon: 'flag'
+  }
+];
+
+const perks = [
+  'Competitive salary',
+  'Flexible working hours',
+  'Remote-first culture',
+  'Equity options',
+  'Learning & development budget',
+  'Modern tech stack'
+];
+---
+
+<BaseLayout
+  title="Careers"
+  description="Join the CashLift team. We're building a fairer way for Australians to access their pay. View open positions and apply today."
+>
+  <!-- Hero -->
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block px-4 py-1.5 bg-primary-100 rounded-full text-primary-700 text-sm font-medium mb-6">
+          We're Hiring
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          Help us build the future of pay advances
+        </h1>
+        <p class="text-xl text-gray-600">
+          Join a passionate team working to make financial services fairer for all Australians.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          Our values
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          These principles guide how we work and build together.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {values.map((value) => (
+          <div class="bg-gray-50 rounded-2xl p-6 text-center">
+            <div class="w-14 h-14 mx-auto bg-primary-100 rounded-xl flex items-center justify-center mb-4">
+              {value.icon === 'heart' && (
+                <svg class="w-7 h-7 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              )}
+              {value.icon === 'bolt' && (
+                <svg class="w-7 h-7 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              )}
+              {value.icon === 'eye' && (
+                <svg class="w-7 h-7 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              )}
+              {value.icon === 'flag' && (
+                <svg class="w-7 h-7 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+              )}
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">{value.title}</h3>
+            <p class="text-sm text-gray-600">{value.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Positions -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          Open positions
+        </h2>
+        <p class="text-lg text-gray-600">
+          We're always looking for talented people to join our team.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="p-12 text-center">
+          <div class="w-16 h-16 mx-auto bg-gray-100 rounded-2xl flex items-center justify-center mb-4">
+            <svg class="w-8 h-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">No open positions right now</h3>
+          <p class="text-gray-600 mb-6">
+            We don't have any open roles at the moment, but we're always interested in hearing from talented people.
+          </p>
+          <a
+            href="mailto:careers@cashlift.com.au"
+            class="inline-flex items-center gap-2 text-primary-600 font-semibold hover:text-primary-700"
+          >
+            Send us your resume
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Perks -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+            Perks & benefits
+          </h2>
+          <p class="text-lg text-gray-600 mb-8">
+            We believe in taking care of our team so they can do their best work.
+          </p>
+          <ul class="grid sm:grid-cols-2 gap-4">
+            {perks.map((perk) => (
+              <li class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-gray-700">{perk}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="bg-primary-50 rounded-3xl p-8 lg:p-12">
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Can't find a role that fits?</h3>
+          <p class="text-gray-600 mb-6">
+            We're always interested in hearing from talented people who are passionate about our mission. Send us your resume and tell us how you'd like to contribute.
+          </p>
+          <a
+            href="mailto:careers@cashlift.com.au"
+            class="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-primary-500 to-primary-600 rounded-full hover:from-primary-600 hover:to-primary-700 transition-all"
+          >
+            Get in touch
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

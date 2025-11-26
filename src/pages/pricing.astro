@@ -1,0 +1,318 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingCalculator from '../components/react/PricingCalculator';
+import EmailCapture from '../components/react/EmailCapture';
+
+const products = [
+  {
+    name: 'CashLift Advance',
+    icon: '⚡',
+    tagline: 'Quick cash, fast repayment',
+    amount: '$50 - $2,000',
+    repayment: 'Up to 62 days',
+    cost: '5% flat fee',
+    costExample: 'Borrow $500, pay $25 fee',
+    features: [
+      'No credit check',
+      'No interest',
+      'Funds in minutes',
+      'Auto repay on payday',
+    ],
+    bestFor: 'Short-term cash needs when you can repay on your next payday',
+    recommended: true,
+  },
+  {
+    name: 'CashLift Flex',
+    icon: '📅',
+    tagline: 'Spread your repayments',
+    amount: '$50 - $2,000',
+    repayment: '2 weeks to 12 months',
+    cost: '20% establishment + 4% monthly',
+    costExample: 'Borrow $500 for 3 months, pay $160 in fees',
+    features: [
+      'No credit check',
+      'Flexible repayment',
+      'Split into instalments',
+      'Adjust repayment dates',
+    ],
+    bestFor: 'When you need more time to repay in smaller amounts',
+    recommended: false,
+  },
+  {
+    name: 'CashLift Plus',
+    icon: '💎',
+    tagline: 'Larger amounts',
+    amount: '$2,001 - $5,000',
+    repayment: '2 weeks to 24 months',
+    cost: '$400 establishment + 48% pa',
+    costExample: 'Borrow $3,000 for 12 months, pay ~$1,840 in fees',
+    features: [
+      'Income-based approval',
+      'Higher limits',
+      'Flexible terms',
+      'Build credit history',
+    ],
+    bestFor: 'Larger expenses that need extended repayment',
+    recommended: false,
+  },
+];
+
+const advanceExamples = [
+  { amount: 100, fee: 5, total: 105 },
+  { amount: 250, fee: 12.50, total: 262.50 },
+  { amount: 500, fee: 25, total: 525 },
+  { amount: 1000, fee: 50, total: 1050 },
+  { amount: 1500, fee: 75, total: 1575 },
+  { amount: 2000, fee: 100, total: 2100 },
+];
+---
+
+<BaseLayout
+  title="Pricing - Compare Your Options"
+  description="CashLift offers three products to suit different circumstances. From 5% flat fee advances to flexible repayment plans. Compare and choose what works for you."
+>
+  <!-- Hero -->
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block px-4 py-1.5 bg-primary-100 rounded-full text-primary-700 text-sm font-medium mb-6">
+          Transparent Pricing
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          Compare your options
+        </h1>
+        <p class="text-xl text-gray-600">
+          Three products to suit different circumstances. We show you options based on your situation, so you can choose what works for you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Overview -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-8">
+        {products.map((product) => (
+          <div class={`rounded-2xl p-8 relative ${product.recommended ? 'bg-primary-50 border-2 border-primary-500' : 'bg-gray-50 border border-gray-200'}`}>
+            {product.recommended && (
+              <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary-500 text-white text-xs font-semibold rounded-full">
+                Most Popular
+              </span>
+            )}
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-3xl">{product.icon}</span>
+              <div>
+                <h3 class="text-xl font-bold text-gray-900">{product.name}</h3>
+                <p class="text-sm text-gray-500">{product.tagline}</p>
+              </div>
+            </div>
+
+            <div class="space-y-4 mb-6">
+              <div class="flex justify-between py-2 border-b border-gray-200">
+                <span class="text-gray-600">Amount</span>
+                <span class="font-semibold text-gray-900">{product.amount}</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-gray-200">
+                <span class="text-gray-600">Repayment</span>
+                <span class="font-semibold text-gray-900">{product.repayment}</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-gray-200">
+                <span class="text-gray-600">Cost</span>
+                <span class={`font-semibold ${product.recommended ? 'text-primary-600' : 'text-gray-900'}`}>{product.cost}</span>
+              </div>
+            </div>
+
+            <div class={`rounded-lg p-4 mb-6 ${product.recommended ? 'bg-primary-100' : 'bg-gray-100'}`}>
+              <p class="text-sm text-gray-700">
+                <span class="font-medium">Example:</span> {product.costExample}
+              </p>
+            </div>
+
+            <ul class="space-y-2 mb-6">
+              {product.features.map((feature) => (
+                <li class="flex items-center gap-2 text-sm text-gray-700">
+                  <svg class={`w-5 h-5 shrink-0 ${product.recommended ? 'text-primary-500' : 'text-gray-400'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            <div class={`rounded-lg p-4 ${product.recommended ? 'bg-white' : 'bg-white'}`}>
+              <p class="text-sm text-gray-600">
+                <span class="font-medium text-gray-900">Best for:</span> {product.bestFor}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="bg-primary-50 rounded-xl p-6 text-center mt-12 max-w-2xl mx-auto">
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <span class="text-xl">💡</span>
+          <span class="font-semibold text-gray-900">We make it easy to compare</span>
+        </div>
+        <p class="text-gray-600">We'll show you options based on how much you need and when you can repay. You choose what works for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">
+            Compare what you'd pay
+          </h2>
+          <p class="text-lg text-gray-600 mb-8">
+            Use our calculator to see exactly what each option costs. Compare and choose what works for you.
+          </p>
+
+          <!-- CashLift Advance Reference -->
+          <div class="bg-white rounded-2xl p-6 mb-6">
+            <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+              <span>⚡</span> CashLift Advance - Quick Reference
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="border-b border-gray-200">
+                    <th class="text-left py-2 text-gray-500 font-medium">Borrow</th>
+                    <th class="text-left py-2 text-gray-500 font-medium">Fee (5%)</th>
+                    <th class="text-left py-2 text-gray-500 font-medium">Repay</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {advanceExamples.map((ex) => (
+                    <tr class="border-b border-gray-100">
+                      <td class="py-2 text-gray-900">${ex.amount.toLocaleString()}</td>
+                      <td class="py-2 text-gray-600">${ex.fee.toFixed(2)}</td>
+                      <td class="py-2 text-primary-600 font-semibold">${ex.total.toFixed(2)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-gray-100 rounded-xl p-4">
+            <p class="text-sm text-gray-600">
+              <strong>Tip:</strong> CashLift Advance generally has lower fees if you can repay within 62 days. For longer repayment periods, other options may be more suitable.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <PricingCalculator client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison with competitors -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          How we compare
+        </h2>
+        <p class="text-lg text-gray-600">
+          CashLift vs traditional borrowing options
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full bg-white rounded-2xl shadow-lg overflow-hidden">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Feature</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-primary-600">CashLift</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-gray-900">Payday Loans</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-gray-900">Credit Cards</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr>
+              <td class="px-6 py-4 text-gray-700">Lowest fee (short term)</td>
+              <td class="px-6 py-4 text-center text-primary-600 font-semibold">5%</td>
+              <td class="px-6 py-4 text-center text-gray-600">20%+</td>
+              <td class="px-6 py-4 text-center text-gray-600">20-25% APR</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 text-gray-700">Credit check</td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-primary-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-red-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-red-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 text-gray-700">Speed</td>
+              <td class="px-6 py-4 text-center text-primary-600 font-medium">Minutes</td>
+              <td class="px-6 py-4 text-center text-gray-600">Hours-Days</td>
+              <td class="px-6 py-4 text-center text-gray-600">Instant (if approved)</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 text-gray-700">Max amount</td>
+              <td class="px-6 py-4 text-center text-primary-600 font-medium">$5,000</td>
+              <td class="px-6 py-4 text-center text-gray-600">Varies</td>
+              <td class="px-6 py-4 text-center text-gray-600">Credit limit</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 text-gray-700">Easy to compare options</td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-primary-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-red-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-red-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-8 text-center">
+        <a href="/compare/" class="inline-flex items-center gap-2 text-primary-600 font-semibold hover:text-primary-700 transition-colors">
+          See all comparisons
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">
+        Ready to see your options?
+      </h2>
+      <p class="text-lg text-gray-600 mb-8">
+        Join the waitlist and be first to access CashLift when we launch.
+      </p>
+      <EmailCapture variant="full" buttonText="Join waitlist" client:load />
+    </div>
+  </section>
+</BaseLayout>

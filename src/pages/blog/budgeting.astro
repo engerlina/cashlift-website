@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = [
+  {
+    title: '7 Simple Budgeting Tips for Australians Living Paycheck to Paycheck',
+    slug: 'budgeting-tips-australians',
+    excerpt: 'Practical strategies to stretch your pay further and build financial resilience.',
+    date: '2024-11-15',
+    readTime: '5 min read'
+  },
+  {
+    title: 'How to Handle Unexpected Expenses Without Debt',
+    slug: 'handle-unexpected-expenses',
+    excerpt: 'Emergency vet bills, car repairs, medical costs - manage them without spiralling into debt.',
+    date: '2024-11-05',
+    readTime: '6 min read'
+  },
+  {
+    title: 'The 50/30/20 Budget Rule: Does It Work in Australia?',
+    slug: '50-30-20-budget-rule',
+    excerpt: 'Breaking down this popular budgeting method and how to adapt it to Australian living costs.',
+    date: '2024-10-28',
+    readTime: '4 min read'
+  },
+  {
+    title: 'How to Build an Emergency Fund on a Tight Budget',
+    slug: 'build-emergency-fund',
+    excerpt: 'Practical tips for saving money when there\'s barely anything left after bills.',
+    date: '2024-10-20',
+    readTime: '5 min read'
+  },
+  {
+    title: 'Cutting Costs Without Cutting Quality of Life',
+    slug: 'cutting-costs-quality-life',
+    excerpt: 'Smart ways to reduce spending while still enjoying life.',
+    date: '2024-10-15',
+    readTime: '6 min read'
+  }
+];
+---
+
+<BaseLayout
+  title="Budgeting Tips"
+  description="Learn practical budgeting strategies to manage your money better. Tips for Australians on saving, spending wisely, and building financial resilience."
+>
+  <!-- Hero -->
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <a href="/blog/" class="inline-flex items-center gap-2 text-primary-600 font-medium mb-4 hover:text-primary-700">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          Back to Blog
+        </a>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          Budgeting
+        </h1>
+        <p class="text-xl text-gray-600">
+          Practical tips and strategies for managing your money better.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Posts -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="space-y-8">
+        {posts.map((post) => (
+          <article class="bg-gray-50 rounded-2xl p-6 hover:shadow-lg transition-shadow">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-sm text-gray-500">{new Date(post.date).toLocaleDateString('en-AU', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+              <span class="text-gray-300">|</span>
+              <span class="text-sm text-gray-500">{post.readTime}</span>
+            </div>
+            <h2 class="text-xl font-bold text-gray-900 mb-2 hover:text-primary-600 transition-colors">
+              <a href={`/blog/${post.slug}/`}>{post.title}</a>
+            </h2>
+            <p class="text-gray-600 mb-4">{post.excerpt}</p>
+            <a
+              href={`/blog/${post.slug}/`}
+              class="inline-flex items-center gap-2 text-primary-600 font-semibold hover:text-primary-700"
+            >
+              Read article
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

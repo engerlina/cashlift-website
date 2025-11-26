@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailCapture from '../components/react/EmailCapture';
+
+const values = [
+  {
+    title: 'Transparency',
+    description: 'No hidden fees, no fine print. We believe you deserve to know exactly what you\'re paying for.',
+    icon: 'eye'
+  },
+  {
+    title: 'Fairness',
+    description: 'We\'re not here to trap anyone in debt. Our flat 5% fee is designed to be fair and sustainable.',
+    icon: 'scale'
+  },
+  {
+    title: 'Security',
+    description: 'Your trust is everything. We protect your data with the same standards as major Australian banks.',
+    icon: 'shield'
+  },
+  {
+    title: 'Accessibility',
+    description: 'Financial tools should be available to everyone, not just those with perfect credit scores.',
+    icon: 'users'
+  }
+];
+
+const stats = [
+  { number: '2,500+', label: 'Waitlist signups' },
+  { number: '70+', label: 'Supported banks' },
+  { number: '5%', label: 'Simple flat fee' },
+  { number: '$2,000', label: 'Max advance' }
+];
+---
+
+<BaseLayout
+  title="About Us"
+  description="CashLift is an Australian fintech building a fairer way to access pay advances. Learn about our mission to help Australians manage cash flow between paydays."
+>
+  <!-- Hero -->
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          Building a fairer way to access your pay
+        </h1>
+        <p class="text-xl text-gray-600">
+          CashLift is on a mission to help working Australians manage cash flow between paydays - without the ridiculous fees of traditional lenders.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+            Our story
+          </h2>
+          <div class="space-y-4 text-gray-600">
+            <p>
+              CashLift was born from a simple observation: too many hard-working Australians are being squeezed by predatory short-term lenders when they need a bit of help between paydays.
+            </p>
+            <p>
+              Whether it's an unexpected car repair, a medical bill, or just making rent before payday, millions of Australians face these cash flow challenges every month. The traditional options - payday loans charging 20%+ fees, credit cards with compounding interest - only make things worse.
+            </p>
+            <p>
+              We believe there's a better way. By leveraging modern technology and Open Banking, we can verify income instantly, assess eligibility fairly, and deliver funds in minutes - all for a simple, transparent 5% fee.
+            </p>
+            <p>
+              We're not trying to encourage debt. We're trying to provide a safety net for those moments when life throws you a curveball and payday is still a week away.
+            </p>
+          </div>
+        </div>
+        <div class="bg-primary-50 rounded-3xl p-8 lg:p-12">
+          <h3 class="text-2xl font-bold text-gray-900 mb-6">Why we're different</h3>
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900">Income-based, not credit-based</h4>
+                <p class="text-sm text-gray-600">We look at your pay, not your credit score</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900">Fair, fixed pricing</h4>
+                <p class="text-sm text-gray-600">5% flat fee vs 20%+ at payday lenders</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900">Technology-first</h4>
+                <p class="text-sm text-gray-600">Instant verification, same-day funds</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900">100% Australian</h4>
+                <p class="text-sm text-gray-600">Built here, for Australians, by Australians</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          Our values
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          These principles guide everything we do at CashLift.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {values.map((value) => (
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 text-center">
+            <div class="w-14 h-14 mx-auto bg-primary-100 rounded-xl flex items-center justify-center mb-4">
+              {value.icon === 'eye' && (
+                <svg class="w-7 h-7 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              )}
+              {value.icon === 'scale' && (
+                <svg class="w-7 h-7 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+                </svg>
+              )}
+              {value.icon === 'shield' && (
+                <svg class="w-7 h-7 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              )}
+              {value.icon === 'users' && (
+                <svg class="w-7 h-7 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              )}
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">{value.title}</h3>
+            <p class="text-sm text-gray-600">{value.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="py-20 lg:py-28 bg-primary-600">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        {stats.map((stat) => (
+          <div class="text-center">
+            <div class="text-4xl sm:text-5xl font-extrabold text-white mb-2">{stat.number}</div>
+            <div class="text-primary-200">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+        Join us on our mission
+      </h2>
+      <p class="text-lg text-gray-600 mb-8">
+        Be part of the movement to make pay advances fair for all Australians.
+      </p>
+      <EmailCapture variant="full" buttonText="Join the Waitlist" client:load />
+    </div>
+  </section>
+</BaseLayout>

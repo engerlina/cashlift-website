@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmailCapture from '../../components/react/EmailCapture';
+import { professions } from '../../data/professions';
+
+export function getStaticPaths() {
+  return professions.map((profession) => ({
+    params: { slug: profession.slug },
+    props: { profession }
+  }));
+}
+
+const { profession } = Astro.props;
+---
+
+<BaseLayout
+  title={`Pay Advances for ${profession.name}`}
+  description={`CashLift helps ${profession.name.toLowerCase()} access up to $2,000 of their pay before payday. Simple 5% fee, no credit checks. Designed for ${profession.industry.toLowerCase()} workers.`}
+>
+  <!-- Hero -->
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <a href="/for/" class="inline-flex items-center gap-2 text-primary-600 font-medium mb-4 hover:text-primary-700">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          All Professions
+        </a>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          CashLift for {profession.name}
+        </h1>
+        <p class="text-xl text-gray-600 mb-8">
+          {profession.description} CashLift helps you access your earned pay when life doesn't wait for payday.
+        </p>
+        <EmailCapture client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- Challenges -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-900 mb-6">
+            We understand the challenges {profession.name.toLowerCase()} face
+          </h2>
+          <p class="text-lg text-gray-600 mb-6">
+            Working in {profession.industry.toLowerCase()} comes with unique financial challenges. CashLift is designed to help.
+          </p>
+          <div class="space-y-4">
+            {profession.challenges.map((challenge) => (
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                </div>
+                <span class="text-gray-700">{challenge}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="bg-primary-50 rounded-3xl p-8">
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">How CashLift helps</h3>
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">Access up to $2,000 of earned pay</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">Simple 5% flat fee - no hidden costs</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">Works with any pay cycle</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">No credit checks required</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">Automatic repayment on payday</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-6 border-t border-primary-100">
+            <div class="flex justify-between">
+              <span class="text-gray-600">Average salary range</span>
+              <span class="font-semibold text-gray-900">{profession.averageSalary}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Example Scenario -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          Real scenario: How CashLift helps
+        </h2>
+      </div>
+      <div class="bg-white rounded-2xl p-8 shadow-lg">
+        <div class="flex items-start gap-4 mb-6">
+          <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
+            <span class="text-xl">👤</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-gray-900">Meet Alex, a {profession.singular} in Sydney</h3>
+            <p class="text-gray-600">Earns a regular salary but faces unexpected expenses mid-pay cycle.</p>
+          </div>
+        </div>
+        <div class="space-y-4 mb-6">
+          <div class="bg-gray-50 rounded-lg p-4">
+            <p class="text-sm text-gray-600"><strong>The situation:</strong> Car breaks down unexpectedly, repair costs $450. Next payday is 10 days away.</p>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-4">
+            <p class="text-sm text-gray-600"><strong>Without CashLift:</strong> Use a credit card (20%+ interest) or payday loan (20%+ fees).</p>
+          </div>
+          <div class="bg-primary-50 rounded-lg p-4">
+            <p class="text-sm text-gray-700"><strong>With CashLift:</strong> Access $500 with a simple $25 fee (5%). Total cost: $25 vs $100+ with alternatives.</p>
+          </div>
+        </div>
+        <div class="text-center">
+          <p class="text-primary-600 font-semibold">Savings of $75+ compared to payday loans</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">
+        Ready to take control of your cash flow?
+      </h2>
+      <p class="text-lg text-gray-600 mb-8">
+        Join thousands of {profession.name.toLowerCase()} on the CashLift waitlist.
+      </p>
+      <EmailCapture variant="full" buttonText="Join Waitlist" client:load />
+    </div>
+  </section>
+</BaseLayout>

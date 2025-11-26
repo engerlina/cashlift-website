@@ -1,0 +1,251 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmailCapture from '../../components/react/EmailCapture';
+import { amountNeeds, useCaseNeeds } from '../../data/needs';
+
+export function getStaticPaths() {
+  const amountPages = amountNeeds.map((need) => ({
+    params: { slug: need.slug },
+    props: { need, type: 'amount' }
+  }));
+
+  const useCasePages = useCaseNeeds.map((need) => ({
+    params: { slug: need.slug },
+    props: { need, type: 'useCase' }
+  }));
+
+  return [...amountPages, ...useCasePages];
+}
+
+const { need, type } = Astro.props;
+
+const isAmount = type === 'amount';
+const amount = isAmount ? need.amount : need.averageAmount;
+
+// Calculate costs
+const advanceFee = amount <= 2000 ? amount * 0.05 : null;
+const advanceTotal = advanceFee ? amount + advanceFee : null;
+
+const flexEstablishment = amount * 0.20;
+const flexMonthly = amount * 0.04 * 3;
+const flexTotal = amount + flexEstablishment + flexMonthly;
+
+const plusFee = amount > 2000 ? 400 + (amount * 0.48 * 0.5) : null;
+const plusTotal = plusFee ? amount + plusFee : null;
+---
+
+<BaseLayout
+  title={isAmount ? `Borrow $${amount.toLocaleString()} - See Your Options` : `${need.title} - See Your Options`}
+  description={need.description}
+>
+  <!-- Hero -->
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <a href="/need/" class="inline-flex items-center gap-2 text-primary-600 font-medium mb-4 hover:text-primary-700">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          All Options
+        </a>
+        {!isAmount && <span class="text-4xl block mb-4">{need.icon}</span>}
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          {isAmount ? `Need $${amount.toLocaleString()}?` : need.title}
+        </h1>
+        <p class="text-xl text-gray-600 mb-8">
+          {isAmount ? need.description : need.longDescription}
+        </p>
+        <a href="/get-started/" class="inline-flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-8 rounded-xl transition-colors">
+          See my options
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Options -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          Options for ${amount.toLocaleString()}
+        </h2>
+        <p class="text-lg text-gray-600">
+          Compare options and choose what works for you based on when you can repay.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {advanceTotal && (
+          <div class="bg-primary-50 rounded-2xl p-6 border-2 border-primary-500 relative">
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary-500 text-white text-xs font-semibold rounded-full">
+              Lowest cost
+            </span>
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-xl">⚡</span>
+              <h3 class="text-lg font-bold text-gray-900">CashLift Advance</h3>
+            </div>
+            <div class="space-y-3 mb-6">
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-500">You borrow</span>
+                <span class="text-gray-900 font-medium">${amount.toLocaleString()}</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-500">Fee (5%)</span>
+                <span class="text-gray-900 font-medium">${advanceFee?.toLocaleString()}</span>
+              </div>
+              <div class="flex justify-between text-sm font-bold pt-2 border-t border-primary-200">
+                <span class="text-gray-900">You repay</span>
+                <span class="text-primary-600">${advanceTotal?.toLocaleString()}</span>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600">Repay on your next payday (up to 62 days)</p>
+          </div>
+        )}
+
+        <div class={`bg-gray-50 rounded-2xl p-6 border border-gray-200 ${!advanceTotal ? 'lg:col-span-2' : ''}`}>
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-xl">📅</span>
+            <h3 class="text-lg font-bold text-gray-900">CashLift Flex</h3>
+          </div>
+          <div class="space-y-3 mb-6">
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">You borrow</span>
+              <span class="text-gray-900 font-medium">${amount.toLocaleString()}</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">Establishment (20%)</span>
+              <span class="text-gray-900 font-medium">${flexEstablishment.toLocaleString()}</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-500">Monthly fees (4% x 3)</span>
+              <span class="text-gray-900 font-medium">${flexMonthly.toLocaleString()}</span>
+            </div>
+            <div class="flex justify-between text-sm font-bold pt-2 border-t border-gray-200">
+              <span class="text-gray-900">You repay</span>
+              <span class="text-gray-700">${flexTotal.toLocaleString()}</span>
+            </div>
+          </div>
+          <p class="text-sm text-gray-600">Spread over 3 months (example)</p>
+        </div>
+
+        {plusTotal && amount > 2000 && (
+          <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-xl">💎</span>
+              <h3 class="text-lg font-bold text-gray-900">CashLift Plus</h3>
+            </div>
+            <div class="space-y-3 mb-6">
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-500">You borrow</span>
+                <span class="text-gray-900 font-medium">${amount.toLocaleString()}</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-500">Establishment</span>
+                <span class="text-gray-900 font-medium">$400</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-500">Interest (48% pa / 6 mo)</span>
+                <span class="text-gray-900 font-medium">${(amount * 0.48 * 0.5).toLocaleString()}</span>
+              </div>
+              <div class="flex justify-between text-sm font-bold pt-2 border-t border-gray-200">
+                <span class="text-gray-900">You repay</span>
+                <span class="text-gray-700">${plusTotal?.toLocaleString()}</span>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600">Over 6 months (example)</p>
+          </div>
+        )}
+      </div>
+
+      <div class="bg-primary-50 rounded-xl p-6 text-center mt-8 max-w-2xl mx-auto">
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <span class="text-xl">💡</span>
+          <span class="font-semibold text-gray-900">We make it easy to compare</span>
+        </div>
+        <p class="text-gray-600">Tell us when you can repay and we'll show you options that may suit your circumstances.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Common uses -->
+  {!isAmount && (
+    <section class="py-20 lg:py-28 bg-gray-50">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">
+            Common {need.title.toLowerCase()} expenses
+          </h2>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          {need.examples.map((example: string) => (
+            <div class="bg-white rounded-xl p-4 flex items-center gap-3">
+              <div class="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <span class="text-gray-700 font-medium">{example}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- How it works -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          Get your ${amount.toLocaleString()} in 4 steps
+        </h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center">
+          <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <span class="text-lg font-bold text-primary-600">1</span>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Tell us what you need</h3>
+          <p class="text-sm text-gray-600">Amount and when you can repay</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <span class="text-lg font-bold text-primary-600">2</span>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Connect your bank</h3>
+          <p class="text-sm text-gray-600">Securely verify your income</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <span class="text-lg font-bold text-primary-600">3</span>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Compare your options</h3>
+          <p class="text-sm text-gray-600">See options suited to your situation</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <span class="text-lg font-bold text-primary-600">4</span>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Choose and get your cash</h3>
+          <p class="text-sm text-gray-600">Pick what works for you</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">
+        Ready to get your ${amount.toLocaleString()}?
+      </h2>
+      <p class="text-lg text-gray-600 mb-8">
+        Join the waitlist and be first to access CashLift when we launch.
+      </p>
+      <EmailCapture variant="full" buttonText="Join waitlist" client:load />
+    </div>
+  </section>
+</BaseLayout>

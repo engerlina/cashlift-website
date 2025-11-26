@@ -1,0 +1,738 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailCapture from '../components/react/EmailCapture';
+import PricingCalculator from '../components/react/PricingCalculator';
+import FAQAccordion from '../components/react/FAQAccordion';
+import WaitlistCounter from '../components/react/WaitlistCounter';
+
+const products = [
+  {
+    name: 'CashLift Advance',
+    icon: '⚡',
+    maySuitYouIf: 'You can repay in full on payday',
+    amount: '$50 - $2,000',
+    repay: 'Up to 62 days',
+    cost: '5% flat fee',
+    example: 'Borrow $500, repay $525',
+    color: 'primary'
+  },
+  {
+    name: 'CashLift Flex',
+    icon: '📅',
+    maySuitYouIf: 'You need to spread repayments',
+    amount: '$50 - $2,000',
+    repay: '2 weeks to 12 months',
+    cost: '20% establishment + 4% monthly',
+    example: 'Borrow $500 over 3 months, repay $660',
+    color: 'accent'
+  },
+  {
+    name: 'CashLift Plus',
+    icon: '💎',
+    maySuitYouIf: 'You need a larger amount',
+    amount: '$2,001 - $5,000',
+    repay: '2 weeks to 24 months',
+    cost: '$400 establishment + 48% pa',
+    example: 'Borrow $3,000 over 12 months, repay $4,440',
+    color: 'gray'
+  }
+];
+
+const features = [
+  {
+    title: 'Options that suit you',
+    description: 'Based on your income and circumstances, so you can compare.',
+    icon: 'target'
+  },
+  {
+    title: 'Bank-level security',
+    description: 'Your data is encrypted and protected with 256-bit encryption.',
+    icon: 'shield'
+  },
+  {
+    title: 'No credit check',
+    description: 'We check income, not credit history. No impact on your credit file.',
+    icon: 'check'
+  },
+  {
+    title: '70+ banks supported',
+    description: 'Connect your bank in seconds. Works with all major Australian banks.',
+    icon: 'building'
+  },
+  {
+    title: 'Funds in minutes',
+    description: 'Approved today, money today. Fast transfers to your account.',
+    icon: 'bolt'
+  },
+  {
+    title: '100% Australian',
+    description: 'Australian owned and operated. Your data stays right here.',
+    icon: 'flag'
+  }
+];
+
+const testimonials = [
+  {
+    quote: "So easy to compare my options and pick what suited me.",
+    name: "Jess",
+    location: "Sydney",
+    avatar: "J"
+  },
+  {
+    quote: "I could see exactly what each option would cost me.",
+    name: "Sam",
+    location: "Perth",
+    avatar: "S"
+  },
+  {
+    quote: "No hidden fees, clear costs. Refreshing.",
+    name: "Priya",
+    location: "Brisbane",
+    avatar: "P"
+  }
+];
+
+const faqItems = [
+  {
+    question: "How do you decide which options to show me?",
+    answer: "We look at how much you need, your income, and when you can repay. We then show you options that may be suitable for your circumstances. You decide which one works for you."
+  },
+  {
+    question: "Will this affect my credit score?",
+    answer: "No. We check your income, not your credit history. Using CashLift won't appear on your credit file."
+  },
+  {
+    question: "How much can I borrow?",
+    answer: "Between $50 and $5,000, depending on your income and ability to repay."
+  },
+  {
+    question: "What if I can't repay on time?",
+    answer: "We'll work with you. You can request to adjust your repayment date before it's due. Hardship assistance is available if you're experiencing financial difficulty."
+  }
+];
+---
+
+<BaseLayout title="Borrow $50 to $5,000 - See Options That Suit Your Situation">
+  <!-- Section 1: Hero -->
+  <section class="relative min-h-[90vh] flex items-center bg-gradient-hero overflow-hidden">
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary-200/30 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-accent-200/30 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-2 bg-primary-50 border border-primary-200 rounded-full mb-6">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-500"></span>
+            </span>
+            <span class="text-sm font-medium text-primary-700">Coming Soon to Australia</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+            Borrow <span class="text-gradient">$50 to $5,000</span>
+          </h1>
+          <p class="text-2xl sm:text-3xl font-bold text-gray-700 mb-4">
+            See options that suit your situation
+          </p>
+          <p class="text-lg text-gray-600 mb-8 max-w-xl mx-auto lg:mx-0">
+            Tell us what you need. We'll show you options based on your income and circumstances, so you can compare and choose what works for you.
+          </p>
+
+          <!-- Amount Selector -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 mb-6 max-w-md mx-auto lg:mx-0">
+            <label class="block text-sm font-medium text-gray-700 mb-3">How much do you need?</label>
+            <div class="mb-4">
+              <input type="range" min="50" max="5000" value="500" step="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-500" id="heroSlider" />
+              <div class="flex justify-between text-sm text-gray-500 mt-2">
+                <span>$50</span>
+                <span class="text-2xl font-bold text-gray-900" id="heroAmount">$500</span>
+                <span>$5,000</span>
+              </div>
+            </div>
+            <a href="/get-started/" class="block w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-xl text-center transition-colors">
+              See my options →
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-gray-500">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>No credit check</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Funds in minutes</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+              <span>70+ banks</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone Mockup -->
+        <div class="relative hidden lg:block">
+          <div class="animate-float">
+            <div class="relative mx-auto w-72">
+              <div class="relative bg-gray-900 rounded-[3rem] p-3 shadow-2xl">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-2xl"></div>
+                <div class="bg-white rounded-[2.5rem] overflow-hidden">
+                  <div class="bg-gradient-to-b from-primary-500 to-primary-600 pt-10 pb-8 px-5">
+                    <div class="flex items-center justify-between mb-4">
+                      <div class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                      </div>
+                      <div class="w-9 h-9 bg-white rounded-full flex items-center justify-center text-primary-600 font-semibold text-sm">
+                        S
+                      </div>
+                    </div>
+                    <p class="text-white/80 text-xs mb-1">Available balance</p>
+                    <p class="text-white text-3xl font-bold">$450.00</p>
+                  </div>
+                  <div class="bg-white -mt-4 rounded-t-3xl pt-5 pb-4 px-4">
+                    <div class="bg-gray-50 rounded-xl p-3 mb-3">
+                      <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-gray-500">Next Payday</span>
+                        <span class="text-xs bg-primary-100 text-primary-700 px-2 py-0.5 rounded-full font-medium">2 Days</span>
+                      </div>
+                      <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-primary-500 h-2 rounded-full" style="width: 75%"></div>
+                      </div>
+                    </div>
+                    <div class="bg-primary-50 rounded-xl p-3 mb-3 flex items-center gap-3">
+                      <div class="w-10 h-10 bg-primary-500 rounded-xl flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <p class="text-sm font-semibold text-gray-900">Get CashLift</p>
+                        <p class="text-xs text-gray-500">Up to $5,000 available</p>
+                      </div>
+                    </div>
+                    <button class="w-full bg-gray-900 text-white font-semibold py-3 rounded-full text-sm mb-4">
+                      Cash Out Now
+                    </button>
+                    <div>
+                      <p class="text-xs text-gray-500 mb-2">Recent Activity</p>
+                      <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                          <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                              <span class="text-xs">🛒</span>
+                            </div>
+                            <span class="text-xs text-gray-700">Woolworths</span>
+                          </div>
+                          <span class="text-xs font-medium text-gray-900">-$84.20</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                          <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                              <span class="text-xs">⛽</span>
+                            </div>
+                            <span class="text-xs text-gray-700">Shell Fuel</span>
+                          </div>
+                          <span class="text-xs font-medium text-gray-900">-$55.00</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: The Problem We Solve -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          Borrowing money shouldn't be confusing
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          You shouldn't need a finance degree to borrow $500. Just tell us what you need and when you can repay.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <!-- Other Lenders -->
+        <div class="bg-red-50 rounded-2xl p-8 border border-red-100">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+              <svg class="w-5 h-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">Other lenders</h3>
+          </div>
+          <ul class="space-y-3">
+            <li class="flex items-center gap-3 text-gray-600">
+              <svg class="w-5 h-5 text-red-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              Confusing products
+            </li>
+            <li class="flex items-center gap-3 text-gray-600">
+              <svg class="w-5 h-5 text-red-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              Hidden fees
+            </li>
+            <li class="flex items-center gap-3 text-gray-600">
+              <svg class="w-5 h-5 text-red-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              You pick and hope for the best
+            </li>
+          </ul>
+        </div>
+
+        <!-- CashLift -->
+        <div class="bg-primary-50 rounded-2xl p-8 border-2 border-primary-500 relative">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary-500 text-white text-xs font-semibold rounded-full">
+            The CashLift way
+          </span>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+              <svg class="w-5 h-5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">CashLift</h3>
+          </div>
+          <ul class="space-y-3">
+            <li class="flex items-center gap-3 text-gray-700">
+              <svg class="w-5 h-5 text-primary-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              One simple flow
+            </li>
+            <li class="flex items-center gap-3 text-gray-700">
+              <svg class="w-5 h-5 text-primary-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Transparent costs
+            </li>
+            <li class="flex items-center gap-3 text-gray-700">
+              <svg class="w-5 h-5 text-primary-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Easy to compare your options
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: How It Works -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          How CashLift works
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          Four simple steps. We do the hard work for you.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-2xl mb-4">
+            <span class="text-2xl">💰</span>
+          </div>
+          <div class="text-sm font-bold text-primary-600 mb-2">Step 1</div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Tell us what you need</h3>
+          <p class="text-gray-600 text-sm">Amount and when you can repay</p>
+        </div>
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-2xl mb-4">
+            <span class="text-2xl">🏦</span>
+          </div>
+          <div class="text-sm font-bold text-primary-600 mb-2">Step 2</div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Connect your bank</h3>
+          <p class="text-gray-600 text-sm">We check your income and pay cycle securely</p>
+        </div>
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-2xl mb-4">
+            <span class="text-2xl">📋</span>
+          </div>
+          <div class="text-sm font-bold text-primary-600 mb-2">Step 3</div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Compare your options</h3>
+          <p class="text-gray-600 text-sm">See options suited to your situation</p>
+        </div>
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-2xl mb-4">
+            <span class="text-2xl">✓</span>
+          </div>
+          <div class="text-sm font-bold text-primary-600 mb-2">Step 4</div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Choose and get your cash</h3>
+          <p class="text-gray-600 text-sm">Pick what works for you</p>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="/get-started/" class="inline-flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-8 rounded-xl transition-colors">
+          Get started
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Your Options -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          Options based on your situation
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          We'll show you which options may suit your circumstances. You choose what works for you.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 mb-8">
+        {products.map((product) => (
+          <div class={`rounded-2xl p-6 border-2 ${product.color === 'primary' ? 'bg-primary-50 border-primary-500' : product.color === 'accent' ? 'bg-accent-50 border-accent-300' : 'bg-gray-50 border-gray-200'}`}>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-2xl">{product.icon}</span>
+              <h3 class="text-xl font-bold text-gray-900">{product.name}</h3>
+            </div>
+            <div class="space-y-3 mb-6">
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-500">May suit you if:</span>
+                <span class="text-gray-900 font-medium">{product.maySuitYouIf}</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-500">Amount:</span>
+                <span class="text-gray-900 font-medium">{product.amount}</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-500">Repay:</span>
+                <span class="text-gray-900 font-medium">{product.repay}</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-500">Cost:</span>
+                <span class="text-gray-900 font-medium">{product.cost}</span>
+              </div>
+            </div>
+            <div class={`rounded-lg p-3 text-sm ${product.color === 'primary' ? 'bg-primary-100' : product.color === 'accent' ? 'bg-accent-100' : 'bg-gray-100'}`}>
+              <span class="text-gray-600">Example: </span>
+              <span class="text-gray-900 font-medium">{product.example}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="bg-primary-50 rounded-xl p-6 text-center max-w-2xl mx-auto">
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <span class="text-xl">💡</span>
+          <span class="font-semibold text-gray-900">We make it easy to compare</span>
+        </div>
+        <p class="text-gray-600">We'll show you options that suit your income and repayment ability. You choose what works for you.</p>
+      </div>
+
+      <div class="mt-8 text-center">
+        <a href="/get-started/" class="inline-flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-8 rounded-xl transition-colors">
+          See my options
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Cost Calculator -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          Compare your options
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          Use our calculator to see exactly what each option costs. Compare and choose what works for you.
+        </p>
+      </div>
+
+      <div class="max-w-3xl mx-auto">
+        <PricingCalculator client:visible />
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Trust & Features -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          Why Australians choose CashLift
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        {features.map((feature) => (
+          <div class="bg-gray-50 rounded-2xl p-6 lg:p-8">
+            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-5">
+              {feature.icon === 'target' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              )}
+              {feature.icon === 'shield' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              )}
+              {feature.icon === 'check' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              )}
+              {feature.icon === 'building' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              )}
+              {feature.icon === 'bolt' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              )}
+              {feature.icon === 'flag' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+              )}
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">{feature.title}</h3>
+            <p class="text-gray-600">{feature.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Social Proof -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          Thousands of Aussies are waiting for CashLift
+        </h2>
+        <div class="flex justify-center mt-6">
+          <WaitlistCounter client:visible />
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8 mt-12">
+        {testimonials.map((testimonial) => (
+          <div class="bg-white rounded-2xl p-6 lg:p-8 shadow-sm">
+            <div class="flex items-center gap-1 mb-4">
+              {[1, 2, 3, 4, 5].map(() => (
+                <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </div>
+            <p class="text-gray-700 mb-6 italic">"{testimonial.quote}"</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-white font-semibold">
+                {testimonial.avatar}
+              </div>
+              <div>
+                <p class="font-semibold text-gray-900">{testimonial.name}</p>
+                <p class="text-sm text-gray-500">{testimonial.location}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8: App Preview -->
+  <section class="py-20 lg:py-28 bg-gradient-to-br from-primary-600 to-primary-700 overflow-hidden">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="text-center lg:text-left">
+          <span class="inline-block px-4 py-1.5 bg-white/20 rounded-full text-white text-sm font-medium mb-6">
+            Coming Soon
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+            The CashLift app
+          </h2>
+          <p class="text-lg text-primary-100 mb-8">
+            More than just borrowing – tools to manage your money better.
+          </p>
+
+          <div class="space-y-4 mb-8">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="text-white">Know exactly when payday hits</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              </div>
+              <span class="text-white">See your bills before they surprise you</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="text-white">Get a CashLift when you need one</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <a href="/app/" class="inline-flex items-center gap-3 px-6 py-3 bg-white rounded-xl hover:bg-gray-100 transition-colors">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+              </svg>
+              <div class="text-left">
+                <p class="text-xs text-gray-500">Coming to</p>
+                <p class="font-semibold text-gray-900">App Store</p>
+              </div>
+            </a>
+            <a href="/app/" class="inline-flex items-center gap-3 px-6 py-3 bg-white rounded-xl hover:bg-gray-100 transition-colors">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+              </svg>
+              <div class="text-left">
+                <p class="text-xs text-gray-500">Coming to</p>
+                <p class="font-semibold text-gray-900">Google Play</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- App Mockups -->
+        <div class="relative hidden lg:block">
+          <div class="relative mx-auto max-w-md">
+            <div class="absolute top-8 -left-4 w-56 transform -rotate-6 opacity-60">
+              <div class="bg-gray-900 rounded-[2rem] p-2 shadow-2xl">
+                <div class="bg-gray-100 rounded-[1.5rem] h-96"></div>
+              </div>
+            </div>
+            <div class="relative mx-auto w-64 transform rotate-3">
+              <div class="bg-gray-900 rounded-[2.5rem] p-3 shadow-2xl">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 bg-gray-900 rounded-b-xl"></div>
+                <div class="bg-white rounded-[2rem] overflow-hidden">
+                  <div class="pt-8 pb-6 px-5">
+                    <div class="flex items-center justify-between mb-4">
+                      <div class="w-8 h-8 bg-primary-500 rounded-lg"></div>
+                      <div class="w-8 h-8 bg-gray-100 rounded-full"></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-1">Welcome back, Sarah</p>
+                    <p class="text-2xl font-bold text-gray-900 mb-6">$1,850 available</p>
+                    <div class="space-y-3">
+                      <div class="h-3 bg-gray-100 rounded-full w-full"></div>
+                      <div class="h-3 bg-gray-100 rounded-full w-3/4"></div>
+                    </div>
+                    <button class="w-full mt-6 bg-primary-500 text-white py-3 rounded-xl text-sm font-semibold">
+                      Get CashLift
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 9: FAQ -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          Common questions
+        </h2>
+      </div>
+
+      <FAQAccordion items={faqItems} client:visible />
+
+      <div class="mt-8 text-center">
+        <a href="/faq/" class="inline-flex items-center gap-2 text-primary-600 font-semibold hover:text-primary-700 transition-colors">
+          See all FAQs
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 10: Final CTA -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+        Ready to see your options?
+      </h2>
+      <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+        Join the waitlist and be first to access CashLift when we launch.
+      </p>
+      <EmailCapture variant="full" buttonText="Join waitlist" client:visible />
+      <div class="flex flex-wrap items-center justify-center gap-6 mt-6 text-sm text-gray-500">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>No spam</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>Launch updates only</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>Unsubscribe anytime</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const slider = document.getElementById('heroSlider') as HTMLInputElement;
+  const amount = document.getElementById('heroAmount');
+
+  if (slider && amount) {
+    slider.addEventListener('input', () => {
+      amount.textContent = `$${parseInt(slider.value).toLocaleString()}`;
+    });
+  }
+</script>

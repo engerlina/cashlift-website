@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { banks } from '../../data/banks';
+---
+
+<BaseLayout
+  title="Supported Banks"
+  description="CashLift works with 70+ Australian banks including CommBank, Westpac, NAB, ANZ, ING, and more. Check if your bank is supported."
+>
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          Works with your bank
+        </h1>
+        <p class="text-xl text-gray-600">
+          CashLift supports 70+ Australian banks. Find your bank below to learn more.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {banks.map((bank) => (
+          <a
+            href={`/banks/${bank.slug}/`}
+            class="bg-gray-50 rounded-2xl p-6 hover:shadow-lg hover:bg-gray-100 transition-all group"
+          >
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h2 class="text-xl font-bold text-gray-900 group-hover:text-primary-600 transition-colors">
+                  {bank.shortName}
+                </h2>
+                <span class="text-sm text-gray-500">{bank.type}</span>
+              </div>
+              <svg class="w-5 h-5 text-gray-400 group-hover:text-primary-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+            <p class="text-gray-600 text-sm mb-2">{bank.description}</p>
+            <span class="text-xs text-primary-600 font-medium">Supported</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <p class="text-gray-600 mb-4">Don't see your bank? We likely support it!</p>
+        <p class="text-sm text-gray-500">
+          CashLift works with most Australian banks and credit unions. Contact us if you're unsure.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

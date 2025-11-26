@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { amountNeeds, useCaseNeeds } from '../../data/needs';
+---
+
+<BaseLayout
+  title="Browse Options by Amount or Purpose"
+  description="Whether you need $200 or $5,000, for car repairs or bills - compare options that suit your situation. No credit check, funds in minutes."
+>
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          How much do you need?
+        </h1>
+        <p class="text-xl text-gray-600">
+          Tell us what you need and we'll show you options that may suit your situation. No hidden fees, no surprises.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amount Options -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Browse by amount</h2>
+        <p class="text-lg text-gray-600">Select how much you're looking for</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {amountNeeds.map((need) => (
+          <a
+            href={`/need/${need.slug}/`}
+            class="bg-gray-50 rounded-2xl p-6 hover:shadow-lg hover:bg-primary-50 transition-all group border border-transparent hover:border-primary-200"
+          >
+            <div class="text-3xl font-bold text-gray-900 group-hover:text-primary-600 mb-2">
+              ${need.amount.toLocaleString()}
+            </div>
+            <p class="text-sm text-gray-600 mb-4">{need.useCase}</p>
+            <div class="flex flex-wrap gap-1">
+              {need.examples.slice(0, 2).map((ex) => (
+                <span class="text-xs bg-gray-100 group-hover:bg-primary-100 text-gray-600 px-2 py-1 rounded-full">
+                  {ex}
+                </span>
+              ))}
+            </div>
+            <div class="mt-4 text-sm font-medium text-primary-600 flex items-center gap-1">
+              See options
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Case Options -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Browse by purpose</h2>
+        <p class="text-lg text-gray-600">What do you need the money for?</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {useCaseNeeds.map((need) => (
+          <a
+            href={`/need/${need.slug}/`}
+            class="bg-white rounded-2xl p-6 hover:shadow-lg transition-all group border border-gray-100 hover:border-primary-200"
+          >
+            <div class="text-3xl mb-3">{need.icon}</div>
+            <h3 class="text-lg font-bold text-gray-900 group-hover:text-primary-600 mb-2">
+              {need.title}
+            </h3>
+            <p class="text-sm text-gray-600 mb-4">{need.description}</p>
+            <div class="text-sm text-gray-500">
+              Avg. amount: <span class="font-semibold text-gray-900">${need.averageAmount.toLocaleString()}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">
+        Not sure how much you need?
+      </h2>
+      <p class="text-lg text-gray-600 mb-8">
+        Use our calculator to see exactly what you'll pay. Compare options and choose what works for you.
+      </p>
+      <a href="/get-started/" class="inline-flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-8 rounded-xl transition-colors">
+        See my options
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

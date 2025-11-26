@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FAQAccordion from '../components/react/FAQAccordion';
+import EmailCapture from '../components/react/EmailCapture';
+
+const faqCategories = [
+  {
+    title: 'Getting Started',
+    faqs: [
+      {
+        question: "What is CashLift?",
+        answer: "CashLift is an Australian pay advance service that lets you access up to $2,000 of your upcoming pay before payday. Think of it as accessing money you've already earned, just a bit earlier. We charge a simple 5% flat fee with no hidden costs."
+      },
+      {
+        question: "How is CashLift different from a payday loan?",
+        answer: "Unlike payday loans that charge 20%+ in fees and perform credit checks, CashLift charges a simple 5% flat fee, doesn't check your credit score, and bases your eligibility on your income patterns. We're designed to be a fairer alternative to traditional short-term lending."
+      },
+      {
+        question: "Who can use CashLift?",
+        answer: "CashLift is available to Australian residents aged 18+ who receive regular income (salary, wages, or Centrelink payments) into an Australian bank account. We support 70+ banks and don't require a credit check."
+      },
+      {
+        question: "When will CashLift launch?",
+        answer: "We're currently in pre-launch phase, building our waitlist. Join the waitlist to be among the first to know when we go live. Waitlist members will get early access to the service."
+      }
+    ]
+  },
+  {
+    title: 'How It Works',
+    faqs: [
+      {
+        question: "How do I get a pay advance?",
+        answer: "Once we launch, you'll download the CashLift app, securely connect your bank account, and our system will analyse your income patterns. Based on this, we'll tell you how much you can access. Select your amount, and funds are typically transferred within minutes."
+      },
+      {
+        question: "How much can I borrow?",
+        answer: "You can access between $50 and $2,000, depending on your regular income and pay cycle. Our system calculates a safe amount based on your actual income patterns to ensure you can comfortably repay on payday."
+      },
+      {
+        question: "How long does it take to get funds?",
+        answer: "Most advances are approved instantly and funds typically arrive in your bank account within minutes. The exact timing may vary slightly depending on your bank, but same-day transfers are the norm."
+      },
+      {
+        question: "How do I repay?",
+        answer: "Repayment is automatic. When your regular pay lands in your bank account, we'll automatically debit the advance amount plus the 5% fee. You don't need to do anything - just make sure your pay goes into your linked account as usual."
+      }
+    ]
+  },
+  {
+    title: 'Fees & Pricing',
+    faqs: [
+      {
+        question: "How much does CashLift cost?",
+        answer: "We charge a flat 5% fee on every advance. Borrow $500, pay back $525. That's it. No interest rates, no late fees, no monthly subscriptions, no hidden charges. You see the exact cost before confirming any advance."
+      },
+      {
+        question: "Are there any hidden fees?",
+        answer: "None whatsoever. The 5% fee is the only cost. We don't charge establishment fees, monthly fees, late payment fees, or any other hidden charges. What you see is what you pay."
+      },
+      {
+        question: "What happens if I can't repay on time?",
+        answer: "We don't charge late fees, but we do expect repayment on your scheduled payday. If you anticipate issues, contact us before your repayment date and we'll work with you to find a solution. We're here to help, not trap you in debt."
+      },
+      {
+        question: "Can I repay early?",
+        answer: "Yes! You can repay your advance early at any time through the app, and there's no penalty or fee for doing so. The 5% fee stays the same regardless of when you repay."
+      }
+    ]
+  },
+  {
+    title: 'Security & Privacy',
+    faqs: [
+      {
+        question: "Is CashLift secure?",
+        answer: "Yes. We use 256-bit bank-grade encryption to protect all your data. We only have read-only access to your bank account - we can view transactions but can never move your money without your explicit approval. Your data is stored securely in Australian data centres."
+      },
+      {
+        question: "Do you store my banking passwords?",
+        answer: "No. We never see or store your banking passwords. Bank connections are handled securely through encrypted APIs. Your banking credentials are verified directly with your bank, not through us."
+      },
+      {
+        question: "Will using CashLift affect my credit score?",
+        answer: "No. We don't perform credit checks when assessing your eligibility, and we don't report to credit bureaus. Using CashLift has zero impact on your credit score."
+      },
+      {
+        question: "Who can see my data?",
+        answer: "Your data is private and encrypted. We only use it to verify your income and provide our service. We never sell your data to third parties. See our Privacy Policy for full details on how we handle your information."
+      }
+    ]
+  },
+  {
+    title: 'Account & Support',
+    faqs: [
+      {
+        question: "How do I contact support?",
+        answer: "You can reach our support team via the in-app chat, by email at support@cashlift.com.au, or through our contact page. We aim to respond to all enquiries within 24 hours."
+      },
+      {
+        question: "Can I cancel my account?",
+        answer: "Yes, you can close your CashLift account at any time through the app settings, as long as you don't have any outstanding advances. Once closed, we'll delete your data in accordance with our Privacy Policy."
+      },
+      {
+        question: "What banks do you support?",
+        answer: "We support 70+ Australian banks including all the major banks (Commonwealth Bank, Westpac, NAB, ANZ) plus many smaller banks and credit unions like ING, Bendigo Bank, Bank of Queensland, Suncorp, Up Bank, and more."
+      },
+      {
+        question: "Is CashLift regulated?",
+        answer: "CashLift is committed to operating ethically and transparently. While we're currently in pre-launch, we're working to ensure we meet all relevant Australian regulatory requirements before we begin providing services."
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title="Frequently Asked Questions"
+  description="Get answers to common questions about CashLift. Learn about our fees, eligibility requirements, security measures, and how our pay advance service works."
+>
+  <!-- Hero -->
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block px-4 py-1.5 bg-primary-100 rounded-full text-primary-700 text-sm font-medium mb-6">
+          FAQ
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          Frequently asked questions
+        </h1>
+        <p class="text-xl text-gray-600">
+          Everything you need to know about CashLift. Can't find what you're looking for? Contact our support team.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Categories -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      {faqCategories.map((category) => (
+        <div class="mb-16 last:mb-0">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6 pb-4 border-b border-gray-200">
+            {category.title}
+          </h2>
+          <FAQAccordion items={category.faqs} showViewAll={false} client:visible />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Still have questions -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-2xl p-8 lg:p-12 shadow-lg border border-gray-100 text-center">
+        <div class="w-16 h-16 mx-auto bg-primary-100 rounded-2xl flex items-center justify-center mb-6">
+          <svg class="w-8 h-8 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">
+          Still have questions?
+        </h2>
+        <p class="text-gray-600 mb-8">
+          Can't find the answer you're looking for? Our friendly support team is here to help.
+        </p>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-primary-500 to-primary-600 rounded-full hover:from-primary-600 hover:to-primary-700 transition-all"
+        >
+          Contact Support
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+        Ready to join CashLift?
+      </h2>
+      <p class="text-lg text-gray-600 mb-8">
+        Sign up for the waitlist and be first to access your pay when you need it.
+      </p>
+      <EmailCapture variant="full" buttonText="Join Waitlist" client:load />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { professions } from '../../data/professions';
+---
+
+<BaseLayout
+  title="Pay Advances by Profession"
+  description="CashLift helps workers across all industries access their pay before payday. Find information specific to your profession."
+>
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          CashLift for every profession
+        </h1>
+        <p class="text-xl text-gray-600">
+          Whether you're a nurse, teacher, tradie, or retail worker - CashLift helps you access your pay when you need it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {professions.map((profession) => (
+          <a
+            href={`/for/${profession.slug}/`}
+            class="bg-gray-50 rounded-2xl p-6 hover:shadow-lg hover:bg-gray-100 transition-all group"
+          >
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h2 class="text-xl font-bold text-gray-900 group-hover:text-primary-600 transition-colors">
+                  {profession.name}
+                </h2>
+                <span class="text-sm text-gray-500">{profession.industry}</span>
+              </div>
+              <svg class="w-5 h-5 text-gray-400 group-hover:text-primary-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+            <p class="text-gray-600 text-sm">{profession.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

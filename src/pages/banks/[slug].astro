@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmailCapture from '../../components/react/EmailCapture';
+import { banks } from '../../data/banks';
+
+export function getStaticPaths() {
+  return banks.map((bank) => ({
+    params: { slug: bank.slug },
+    props: { bank }
+  }));
+}
+
+const { bank } = Astro.props;
+---
+
+<BaseLayout
+  title={`CashLift for ${bank.shortName} Customers`}
+  description={`Access up to $2,000 of your pay before payday with your ${bank.shortName} account. CashLift works seamlessly with ${bank.name}. Simple 5% fee, no credit checks.`}
+>
+  <!-- Hero -->
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <a href="/banks/" class="inline-flex items-center gap-2 text-primary-600 font-medium mb-4 hover:text-primary-700">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          All Banks
+        </a>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          CashLift + {bank.shortName}
+        </h1>
+        <p class="text-xl text-gray-600 mb-8">
+          Access your earned pay before payday using your {bank.shortName} account. Seamless integration, secure connection.
+        </p>
+        <EmailCapture client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- Bank Info -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-900 mb-6">
+            Perfect for {bank.shortName} customers
+          </h2>
+          <p class="text-lg text-gray-600 mb-6">
+            {bank.description} With {bank.customers} customers across Australia, {bank.shortName} is fully supported by CashLift's secure bank connection.
+          </p>
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">Direct integration with {bank.shortName}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">Bank-grade 256-bit encryption</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">Read-only access - we never move your money without permission</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">Instant income verification</span>
+            </div>
+          </div>
+        </div>
+        <div class="bg-primary-50 rounded-3xl p-8">
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">{bank.shortName} at a glance</h3>
+          <div class="space-y-4">
+            <div class="flex justify-between py-3 border-b border-primary-100">
+              <span class="text-gray-600">Full Name</span>
+              <span class="font-semibold text-gray-900 text-right">{bank.name}</span>
+            </div>
+            <div class="flex justify-between py-3 border-b border-primary-100">
+              <span class="text-gray-600">Type</span>
+              <span class="font-semibold text-gray-900">{bank.type}</span>
+            </div>
+            <div class="flex justify-between py-3 border-b border-primary-100">
+              <span class="text-gray-600">Customers</span>
+              <span class="font-semibold text-gray-900">{bank.customers}</span>
+            </div>
+            <div class="flex justify-between py-3">
+              <span class="text-gray-600">CashLift Status</span>
+              <span class="font-semibold text-primary-600">Fully Supported</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          How to use CashLift with {bank.shortName}
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto bg-primary-100 rounded-2xl flex items-center justify-center mb-4">
+            <span class="text-2xl font-bold text-primary-600">1</span>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Download CashLift</h3>
+          <p class="text-gray-600">Get the app on iOS or Android and create your account.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto bg-primary-100 rounded-2xl flex items-center justify-center mb-4">
+            <span class="text-2xl font-bold text-primary-600">2</span>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Link Your {bank.shortName} Account</h3>
+          <p class="text-gray-600">Securely connect using your {bank.shortName} login credentials.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto bg-primary-100 rounded-2xl flex items-center justify-center mb-4">
+            <span class="text-2xl font-bold text-primary-600">3</span>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Access Your Pay</h3>
+          <p class="text-gray-600">Get up to $2,000 of your earned wages instantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <div class="w-16 h-16 mx-auto bg-primary-100 rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      </div>
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">Your security is our priority</h2>
+      <p class="text-lg text-gray-600 mb-8">
+        We use the same security standards as {bank.shortName} to protect your data. We never store your banking passwords, and all connections use bank-grade encryption.
+      </p>
+      <a href="/how-it-works/" class="inline-flex items-center gap-2 text-primary-600 font-semibold hover:text-primary-700">
+        Learn more about our security
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">
+        Ready to access your pay with {bank.shortName}?
+      </h2>
+      <p class="text-lg text-gray-600 mb-8">
+        Join the waitlist and be the first to know when CashLift launches.
+      </p>
+      <EmailCapture variant="full" buttonText="Join Waitlist" client:load />
+    </div>
+  </section>
+</BaseLayout>

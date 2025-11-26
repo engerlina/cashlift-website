@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailCapture from '../components/react/EmailCapture';
+
+const appFeatures = [
+  {
+    title: 'Instant Advances',
+    description: 'Request and receive funds in minutes, not days.',
+    icon: 'bolt'
+  },
+  {
+    title: 'Real-Time Balance',
+    description: 'See exactly how much you can access at any time.',
+    icon: 'chart'
+  },
+  {
+    title: 'Spending Insights',
+    description: 'Understand your spending patterns and plan better.',
+    icon: 'eye'
+  },
+  {
+    title: 'Repayment Tracking',
+    description: 'Know exactly when and how much you\'ll repay.',
+    icon: 'calendar'
+  },
+  {
+    title: 'Bank-Grade Security',
+    description: 'Your data protected with 256-bit encryption.',
+    icon: 'shield'
+  },
+  {
+    title: 'Instant Notifications',
+    description: 'Stay informed with real-time push notifications.',
+    icon: 'bell'
+  }
+];
+---
+
+<BaseLayout
+  title="Download the App"
+  description="Get the CashLift app on iOS or Android. Access up to $2,000 of your pay before payday, right from your phone."
+>
+  <!-- Hero -->
+  <section class="py-20 lg:py-28 bg-gradient-to-br from-primary-600 to-primary-700 overflow-hidden">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="text-center lg:text-left">
+          <span class="inline-block px-4 py-1.5 bg-white/20 rounded-full text-white text-sm font-medium mb-6">
+            Coming Soon
+          </span>
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-6">
+            Your pay, always at your fingertips
+          </h1>
+          <p class="text-xl text-primary-100 mb-8">
+            The CashLift app puts you in control. Access your earned wages, track repayments, and manage your finances - all from your phone.
+          </p>
+
+          <!-- App Store Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-8">
+            <button disabled class="inline-flex items-center gap-3 px-6 py-3 bg-white/20 rounded-xl cursor-not-allowed">
+              <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+              </svg>
+              <div class="text-left">
+                <p class="text-xs text-primary-200">Coming to</p>
+                <p class="font-semibold text-white">App Store</p>
+              </div>
+            </button>
+            <button disabled class="inline-flex items-center gap-3 px-6 py-3 bg-white/20 rounded-xl cursor-not-allowed">
+              <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+              </svg>
+              <div class="text-left">
+                <p class="text-xs text-primary-200">Coming to</p>
+                <p class="font-semibold text-white">Google Play</p>
+              </div>
+            </button>
+          </div>
+
+          <p class="text-sm text-primary-200">
+            Join the waitlist to get notified when the app launches.
+          </p>
+        </div>
+
+        <!-- Phone Mockup -->
+        <div class="relative">
+          <div class="relative mx-auto w-72 animate-float">
+            <div class="bg-gray-900 rounded-[3rem] p-3 shadow-2xl">
+              <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-2xl"></div>
+              <div class="bg-white rounded-[2.5rem] overflow-hidden">
+                <div class="pt-10 pb-6 px-6">
+                  <div class="flex items-center justify-between mb-6">
+                    <div class="w-10 h-10 bg-primary-500 rounded-xl flex items-center justify-center">
+                      <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                      </svg>
+                    </div>
+                    <div class="w-10 h-10 bg-gray-100 rounded-full"></div>
+                  </div>
+                  <p class="text-sm text-gray-500 mb-1">Available to access</p>
+                  <p class="text-4xl font-bold text-gray-900 mb-8">$1,850</p>
+                  <div class="bg-gray-50 rounded-xl p-4 mb-4">
+                    <div class="flex justify-between items-center mb-3">
+                      <span class="text-sm text-gray-500">Quick select</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                      <div class="bg-white rounded-lg py-2 text-center text-sm font-medium text-gray-700 shadow-sm">$250</div>
+                      <div class="bg-primary-500 rounded-lg py-2 text-center text-sm font-medium text-white shadow-sm">$500</div>
+                      <div class="bg-white rounded-lg py-2 text-center text-sm font-medium text-gray-700 shadow-sm">$1,000</div>
+                    </div>
+                  </div>
+                  <button class="w-full bg-gradient-to-r from-primary-500 to-primary-600 text-white font-semibold py-4 rounded-xl">
+                    Get $500 Now
+                  </button>
+                  <p class="text-center text-sm text-gray-400 mt-3">5% fee = $25 | Repay $525</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Features -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          Everything you need, in one app
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          Designed to make accessing your pay simple, secure, and stress-free.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        {appFeatures.map((feature) => (
+          <div class="bg-gray-50 rounded-2xl p-6 lg:p-8">
+            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-4">
+              {feature.icon === 'bolt' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              )}
+              {feature.icon === 'chart' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              )}
+              {feature.icon === 'eye' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              )}
+              {feature.icon === 'calendar' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              )}
+              {feature.icon === 'shield' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              )}
+              {feature.icon === 'bell' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                </svg>
+              )}
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">{feature.title}</h3>
+            <p class="text-gray-600">{feature.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+        Be the first to know when we launch
+      </h2>
+      <p class="text-lg text-gray-600 mb-8">
+        Join the waitlist and get early access to the CashLift app.
+      </p>
+      <EmailCapture variant="full" buttonText="Join Waitlist" client:load />
+    </div>
+  </section>
+</BaseLayout>

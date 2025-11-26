@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { comparisons } from '../../data/comparisons';
+---
+
+<BaseLayout
+  title="Compare Pay Advance Options"
+  description="Compare CashLift with other pay advance services, payday loans, and credit cards. See why CashLift offers the fairest deal for Australians."
+>
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          Compare your options
+        </h1>
+        <p class="text-xl text-gray-600">
+          See how CashLift compares to other ways of accessing money before payday.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {comparisons.map((comparison) => (
+          <a
+            href={`/compare/${comparison.slug}/`}
+            class="bg-gray-50 rounded-2xl p-6 hover:shadow-lg hover:bg-gray-100 transition-all group"
+          >
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h2 class="text-xl font-bold text-gray-900 group-hover:text-primary-600 transition-colors">
+                  CashLift vs {comparison.name}
+                </h2>
+                <span class="text-sm text-gray-500">{comparison.type}</span>
+              </div>
+              <svg class="w-5 h-5 text-gray-400 group-hover:text-primary-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+            <div class="mb-4">
+              <span class="text-sm text-gray-500">Their fees:</span>
+              <span class="ml-2 text-gray-900 font-medium">{comparison.fee}</span>
+            </div>
+            <p class="text-sm text-primary-600 font-medium">
+              See why CashLift is better →
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Comparison Table -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Quick comparison</h2>
+        <p class="text-lg text-gray-600">How CashLift stacks up against the alternatives.</p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full bg-white rounded-2xl shadow-lg overflow-hidden">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Feature</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-primary-600">CashLift</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-gray-900">Payday Loans</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-gray-900">Credit Cards</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr>
+              <td class="px-6 py-4 text-gray-700">Typical Fee</td>
+              <td class="px-6 py-4 text-center text-primary-600 font-semibold">5%</td>
+              <td class="px-6 py-4 text-center text-gray-600">20%+</td>
+              <td class="px-6 py-4 text-center text-gray-600">20-25% APR</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 text-gray-700">Credit Check</td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-primary-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-red-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-red-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 text-gray-700">Interest</td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-primary-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-red-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-red-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 text-gray-700">Speed</td>
+              <td class="px-6 py-4 text-center text-primary-600 font-medium">Minutes</td>
+              <td class="px-6 py-4 text-center text-gray-600">Hours-Days</td>
+              <td class="px-6 py-4 text-center text-gray-600">Instant (if approved)</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 text-gray-700">Affects Credit Score</td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-primary-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-yellow-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <svg class="w-5 h-5 text-red-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

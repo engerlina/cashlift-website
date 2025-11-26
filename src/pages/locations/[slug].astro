@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmailCapture from '../../components/react/EmailCapture';
+import { locations } from '../../data/locations';
+
+export function getStaticPaths() {
+  return locations.map((location) => ({
+    params: { slug: location.slug },
+    props: { location }
+  }));
+}
+
+const { location } = Astro.props;
+---
+
+<BaseLayout
+  title={`Pay Advances in ${location.name}`}
+  description={`Get up to $2,000 of your pay before payday in ${location.name}, ${location.state}. CashLift offers fast, fair pay advances with a simple 5% fee. No credit checks.`}
+>
+  <!-- Hero -->
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <a href="/locations/" class="inline-flex items-center gap-2 text-primary-600 font-medium mb-4 hover:text-primary-700">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          All Locations
+        </a>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          Pay Advances in {location.name}
+        </h1>
+        <p class="text-xl text-gray-600 mb-8">
+          Access up to $2,000 of your earned pay before payday. CashLift is coming soon to {location.name}, {location.state}.
+        </p>
+        <EmailCapture client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Info -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-900 mb-6">
+            Why {location.name} residents choose CashLift
+          </h2>
+          <p class="text-lg text-gray-600 mb-6">
+            With a population of {location.population}, {location.name} is home to many hardworking Australians who occasionally need access to their pay a bit earlier. Whether it's for unexpected bills, car repairs, or just bridging the gap until payday, CashLift is here to help.
+          </p>
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">Works with all major {location.name} employers</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">Supports 70+ Australian banks</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">Simple 5% flat fee - no hidden costs</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-6 h-6 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">No credit checks required</span>
+            </div>
+          </div>
+        </div>
+        <div class="bg-primary-50 rounded-3xl p-8">
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">{location.name} at a glance</h3>
+          <div class="space-y-4">
+            <div class="flex justify-between py-3 border-b border-primary-100">
+              <span class="text-gray-600">State</span>
+              <span class="font-semibold text-gray-900">{location.state}</span>
+            </div>
+            <div class="flex justify-between py-3 border-b border-primary-100">
+              <span class="text-gray-600">Population</span>
+              <span class="font-semibold text-gray-900">{location.population}</span>
+            </div>
+            <div class="flex justify-between py-3 border-b border-primary-100">
+              <span class="text-gray-600">CashLift Status</span>
+              <span class="font-semibold text-primary-600">Coming Soon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          How CashLift works in {location.name}
+        </h2>
+        <p class="text-lg text-gray-600">
+          Getting a pay advance is simple, whether you're in the CBD or the suburbs.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto bg-primary-100 rounded-2xl flex items-center justify-center mb-4">
+            <span class="text-2xl font-bold text-primary-600">1</span>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Connect Your Bank</h3>
+          <p class="text-gray-600">Securely link your {location.name} bank account in seconds.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto bg-primary-100 rounded-2xl flex items-center justify-center mb-4">
+            <span class="text-2xl font-bold text-primary-600">2</span>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Choose Your Amount</h3>
+          <p class="text-gray-600">Select how much you need, up to $2,000.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto bg-primary-100 rounded-2xl flex items-center justify-center mb-4">
+            <span class="text-2xl font-bold text-primary-600">3</span>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Get Your Funds</h3>
+          <p class="text-gray-600">Receive money in your account within minutes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">
+        Be the first to know when we launch in {location.name}
+      </h2>
+      <p class="text-lg text-gray-600 mb-8">
+        Join the waitlist and get early access to CashLift.
+      </p>
+      <EmailCapture variant="full" buttonText="Join Waitlist" client:load />
+    </div>
+  </section>
+</BaseLayout>

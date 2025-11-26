@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const categories = [
+  {
+    name: 'Budgeting',
+    slug: 'budgeting',
+    description: 'Tips and strategies for managing your money better.',
+    count: 5
+  },
+  {
+    name: 'Pay Advances',
+    slug: 'pay-advances',
+    description: 'Everything you need to know about accessing your pay early.',
+    count: 3
+  }
+];
+
+const featuredPosts = [
+  {
+    title: '7 Simple Budgeting Tips for Australians Living Paycheck to Paycheck',
+    slug: 'budgeting-tips-australians',
+    excerpt: 'Practical strategies to stretch your pay further and build financial resilience without drastic lifestyle changes.',
+    category: 'Budgeting',
+    date: '2024-11-15',
+    readTime: '5 min read',
+    image: null
+  },
+  {
+    title: 'Pay Advances vs Payday Loans: What\'s the Difference?',
+    slug: 'pay-advances-vs-payday-loans',
+    excerpt: 'Understanding the key differences between earned wage access and traditional short-term lending.',
+    category: 'Pay Advances',
+    date: '2024-11-10',
+    readTime: '4 min read',
+    image: null
+  },
+  {
+    title: 'How to Handle Unexpected Expenses Without Debt',
+    slug: 'handle-unexpected-expenses',
+    excerpt: 'Emergency vet bills, car repairs, medical costs - here\'s how to manage them without spiralling into debt.',
+    category: 'Budgeting',
+    date: '2024-11-05',
+    readTime: '6 min read',
+    image: null
+  },
+  {
+    title: 'The True Cost of Payday Loans in Australia',
+    slug: 'true-cost-payday-loans',
+    excerpt: 'Breaking down the fees, interest, and hidden costs that make payday loans so expensive.',
+    category: 'Pay Advances',
+    date: '2024-11-01',
+    readTime: '5 min read',
+    image: null
+  }
+];
+---
+
+<BaseLayout
+  title="Blog"
+  description="Financial tips, budgeting advice, and insights on pay advances. Learn how to manage your money better and make informed financial decisions."
+>
+  <!-- Hero -->
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          CashLift Blog
+        </h1>
+        <p class="text-xl text-gray-600">
+          Tips, guides, and insights to help you take control of your finances.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="py-12 bg-white border-b border-gray-100">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/blog/" class="px-6 py-2 bg-primary-100 text-primary-700 rounded-full font-medium">
+          All Posts
+        </a>
+        {categories.map((category) => (
+          <a
+            href={`/blog/${category.slug}/`}
+            class="px-6 py-2 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors"
+          >
+            {category.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Posts -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-8">
+        {featuredPosts.map((post) => (
+          <article class="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="aspect-video bg-gray-200"></div>
+            <div class="p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-xs font-medium">
+                  {post.category}
+                </span>
+                <span class="text-sm text-gray-500">{post.readTime}</span>
+              </div>
+              <h2 class="text-xl font-bold text-gray-900 mb-2 hover:text-primary-600 transition-colors">
+                <a href={`/blog/${post.slug}/`}>{post.title}</a>
+              </h2>
+              <p class="text-gray-600 mb-4">{post.excerpt}</p>
+              <a
+                href={`/blog/${post.slug}/`}
+                class="inline-flex items-center gap-2 text-primary-600 font-semibold hover:text-primary-700"
+              >
+                Read more
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Browse by Category</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        {categories.map((category) => (
+          <a
+            href={`/blog/${category.slug}/`}
+            class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-lg hover:border-primary-200 transition-all group"
+          >
+            <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">
+              {category.name}
+            </h3>
+            <p class="text-gray-600 mb-4">{category.description}</p>
+            <span class="text-sm text-gray-500">{category.count} articles</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

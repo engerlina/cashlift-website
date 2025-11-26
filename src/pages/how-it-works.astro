@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailCapture from '../components/react/EmailCapture';
+
+const steps = [
+  {
+    number: '01',
+    title: 'Download & Sign Up',
+    description: 'Download the CashLift app and create your account in minutes. All you need is your email and phone number to get started.',
+    details: [
+      'Available on iOS and Android',
+      'No paperwork required',
+      'Instant account creation'
+    ],
+    icon: 'download'
+  },
+  {
+    number: '02',
+    title: 'Connect Your Bank',
+    description: 'Securely link your bank account using our encrypted connection. We support 70+ Australian banks and credit unions.',
+    details: [
+      '256-bit bank-grade encryption',
+      'Read-only access to your data',
+      'We never store your passwords'
+    ],
+    icon: 'bank'
+  },
+  {
+    number: '03',
+    title: 'Get Verified',
+    description: 'Our smart system analyses your income patterns to verify your employment and calculate how much you can access.',
+    details: [
+      'No credit checks required',
+      'Instant income verification',
+      'Based on your actual pay cycle'
+    ],
+    icon: 'verify'
+  },
+  {
+    number: '04',
+    title: 'Choose Your Amount',
+    description: 'Select how much you need, up to $2,000. See the exact fee upfront - a simple 5% with no hidden charges.',
+    details: [
+      'Borrow $50 to $2,000',
+      'Transparent 5% flat fee',
+      'No surprises, ever'
+    ],
+    icon: 'money'
+  },
+  {
+    number: '05',
+    title: 'Receive Your Funds',
+    description: 'Once approved, your money is transferred directly to your bank account. Most transfers complete within minutes.',
+    details: [
+      'Instant approval process',
+      'Funds in minutes, not days',
+      'Direct to your bank account'
+    ],
+    icon: 'transfer'
+  },
+  {
+    number: '06',
+    title: 'Automatic Repayment',
+    description: 'Relax knowing repayment happens automatically on your payday. We sync with your pay cycle so you never have to think about it.',
+    details: [
+      'Synced to your pay schedule',
+      'No manual payments needed',
+      'One simple debit on payday'
+    ],
+    icon: 'calendar'
+  }
+];
+
+const securityFeatures = [
+  {
+    title: 'Bank-Grade Encryption',
+    description: '256-bit SSL encryption protects all your data in transit and at rest.',
+    icon: 'lock'
+  },
+  {
+    title: 'Read-Only Access',
+    description: 'We can only view your transactions. We can never move your money without your explicit request.',
+    icon: 'eye'
+  },
+  {
+    title: 'Australian Data Storage',
+    description: 'Your data is stored securely in Australian data centres and never leaves the country.',
+    icon: 'server'
+  },
+  {
+    title: 'No Password Storage',
+    description: 'We never store your banking passwords. Authentication is handled by your bank directly.',
+    icon: 'key'
+  }
+];
+---
+
+<BaseLayout
+  title="How It Works"
+  description="Learn how CashLift helps you access up to $2,000 of your pay before payday. Simple 6-step process with bank-grade security."
+>
+  <!-- Hero -->
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block px-4 py-1.5 bg-primary-100 rounded-full text-primary-700 text-sm font-medium mb-6">
+          Simple Process
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          Get your pay advance in minutes
+        </h1>
+        <p class="text-xl text-gray-600 mb-8">
+          Six simple steps between you and the cash you've already earned. No paperwork, no waiting, no credit checks.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="space-y-16 lg:space-y-24">
+        {steps.map((step, index) => (
+          <div class={`grid lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
+            <div class={index % 2 === 1 ? 'lg:order-2' : ''}>
+              <div class="flex items-center gap-4 mb-4">
+                <span class="text-5xl font-extrabold text-primary-100">{step.number}</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">{step.title}</h2>
+              </div>
+              <p class="text-lg text-gray-600 mb-6">{step.description}</p>
+              <ul class="space-y-3">
+                {step.details.map((detail) => (
+                  <li class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-primary-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="text-gray-700">{detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class={`${index % 2 === 1 ? 'lg:order-1' : ''}`}>
+              <div class="bg-gray-50 rounded-3xl p-8 lg:p-12 flex items-center justify-center min-h-[300px]">
+                {step.icon === 'download' && (
+                  <div class="w-24 h-24 bg-primary-100 rounded-2xl flex items-center justify-center">
+                    <svg class="w-12 h-12 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                )}
+                {step.icon === 'bank' && (
+                  <div class="w-24 h-24 bg-primary-100 rounded-2xl flex items-center justify-center">
+                    <svg class="w-12 h-12 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                    </svg>
+                  </div>
+                )}
+                {step.icon === 'verify' && (
+                  <div class="w-24 h-24 bg-primary-100 rounded-2xl flex items-center justify-center">
+                    <svg class="w-12 h-12 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                  </div>
+                )}
+                {step.icon === 'money' && (
+                  <div class="w-24 h-24 bg-primary-100 rounded-2xl flex items-center justify-center">
+                    <svg class="w-12 h-12 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                )}
+                {step.icon === 'transfer' && (
+                  <div class="w-24 h-24 bg-primary-100 rounded-2xl flex items-center justify-center">
+                    <svg class="w-12 h-12 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                )}
+                {step.icon === 'calendar' && (
+                  <div class="w-24 h-24 bg-primary-100 rounded-2xl flex items-center justify-center">
+                    <svg class="w-12 h-12 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Security Section -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          Your security is our priority
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          We use the same security standards as major Australian banks to keep your data safe.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {securityFeatures.map((feature) => (
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-4">
+              {feature.icon === 'lock' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              )}
+              {feature.icon === 'eye' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              )}
+              {feature.icon === 'server' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                </svg>
+              )}
+              {feature.icon === 'key' && (
+                <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                </svg>
+              )}
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">{feature.title}</h3>
+            <p class="text-sm text-gray-600">{feature.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+        Ready to get started?
+      </h2>
+      <p class="text-lg text-gray-600 mb-8">
+        Join the waitlist and be the first to access your pay when you need it.
+      </p>
+      <EmailCapture variant="full" buttonText="Join Waitlist" client:load />
+    </div>
+  </section>
+</BaseLayout>

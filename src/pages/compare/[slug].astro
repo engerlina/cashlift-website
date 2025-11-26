@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmailCapture from '../../components/react/EmailCapture';
+import { comparisons } from '../../data/comparisons';
+
+export function getStaticPaths() {
+  return comparisons.map((comparison) => ({
+    params: { slug: comparison.slug },
+    props: { comparison }
+  }));
+}
+
+const { comparison } = Astro.props;
+---
+
+<BaseLayout
+  title={`CashLift vs ${comparison.name}`}
+  description={`Compare CashLift with ${comparison.name}. See why CashLift offers a fairer deal with a simple 5% fee, no credit checks, and instant access to your pay.`}
+>
+  <!-- Hero -->
+  <section class="py-20 lg:py-28 bg-gradient-hero">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <a href="/compare/" class="inline-flex items-center gap-2 text-primary-600 font-medium mb-4 hover:text-primary-700">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          All Comparisons
+        </a>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6">
+          CashLift vs {comparison.name}
+        </h1>
+        <p class="text-xl text-gray-600">
+          See how CashLift compares to {comparison.name.toLowerCase()} for accessing money before payday.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Side by Side -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- CashLift -->
+        <div class="bg-primary-50 rounded-2xl p-8 border-2 border-primary-500 relative">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary-500 text-white text-xs font-semibold rounded-full">
+            Recommended
+          </span>
+          <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">CashLift</h2>
+            <p class="text-sm text-gray-600">Pay Advance App</p>
+          </div>
+          <div class="space-y-4 mb-6">
+            <div class="flex justify-between items-center py-2 border-b border-primary-100">
+              <span class="text-gray-600">Fee</span>
+              <span class="font-bold text-primary-600">5% flat</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-primary-100">
+              <span class="text-gray-600">Max Amount</span>
+              <span class="font-semibold text-gray-900">$2,000</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-primary-100">
+              <span class="text-gray-600">Credit Check</span>
+              <span class="font-semibold text-primary-600">None</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-primary-100">
+              <span class="text-gray-600">Interest</span>
+              <span class="font-semibold text-primary-600">None</span>
+            </div>
+            <div class="flex justify-between items-center py-2">
+              <span class="text-gray-600">Speed</span>
+              <span class="font-semibold text-gray-900">Minutes</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-sm">
+              <svg class="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">No hidden fees</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+              <svg class="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">No credit impact</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+              <svg class="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-gray-700">Automatic repayment</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Competitor -->
+        <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200">
+          <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">{comparison.name}</h2>
+            <p class="text-sm text-gray-600">{comparison.type}</p>
+          </div>
+          <div class="space-y-4 mb-6">
+            <div class="flex justify-between items-center py-2 border-b border-gray-200">
+              <span class="text-gray-600">Fee</span>
+              <span class="font-semibold text-gray-900">{comparison.fee}</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-gray-200">
+              <span class="text-gray-600">Max Amount</span>
+              <span class="font-semibold text-gray-900">{comparison.maxAmount}</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-gray-200">
+              <span class="text-gray-600">Credit Check</span>
+              <span class="font-semibold text-gray-900">{comparison.slug === 'payday-loans' || comparison.slug === 'credit-cards' ? 'Required' : 'Varies'}</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-gray-200">
+              <span class="text-gray-600">Interest</span>
+              <span class="font-semibold text-gray-900">{comparison.slug === 'beforepay' || comparison.slug === 'mypay-now' ? 'None' : 'Yes'}</span>
+            </div>
+            <div class="flex justify-between items-center py-2">
+              <span class="text-gray-600">Speed</span>
+              <span class="font-semibold text-gray-900">Varies</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            {comparison.features.map((feature) => (
+              <div class="flex items-center gap-2 text-sm">
+                <svg class="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-gray-600">{feature}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why CashLift -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          Why choose CashLift over {comparison.name}?
+        </h2>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-6">
+        {comparison.cashliftAdvantages.map((advantage) => (
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <p class="text-gray-700 font-medium">{advantage}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cost Example -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          See the difference on $500
+        </h2>
+      </div>
+      <div class="bg-gray-50 rounded-2xl p-8">
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="text-center">
+            <h3 class="font-semibold text-gray-900 mb-2">With CashLift</h3>
+            <p class="text-4xl font-bold text-primary-600 mb-2">$25</p>
+            <p class="text-sm text-gray-500">Total fee (5%)</p>
+            <p class="text-lg font-semibold text-gray-900 mt-4">You repay: $525</p>
+          </div>
+          <div class="text-center">
+            <h3 class="font-semibold text-gray-900 mb-2">With {comparison.name}</h3>
+            <p class="text-4xl font-bold text-gray-700 mb-2">
+              {comparison.slug === 'payday-loans' ? '$100+' : comparison.slug === 'credit-cards' ? 'Varies' : '$25+'}
+            </p>
+            <p class="text-sm text-gray-500">
+              {comparison.slug === 'payday-loans' ? 'Typical fees (20%+)' : comparison.slug === 'credit-cards' ? 'Depends on repayment time' : 'Plus potential membership'}
+            </p>
+            <p class="text-lg font-semibold text-gray-900 mt-4">
+              You repay: {comparison.slug === 'payday-loans' ? '$600+' : 'Varies'}
+            </p>
+          </div>
+        </div>
+        {comparison.slug === 'payday-loans' && (
+          <div class="mt-8 pt-6 border-t border-gray-200 text-center">
+            <p class="text-lg text-primary-600 font-semibold">
+              Save $75+ by choosing CashLift
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 lg:py-28 bg-gray-50">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">
+        Ready for a fairer deal?
+      </h2>
+      <p class="text-lg text-gray-600 mb-8">
+        Join the waitlist and be first to access CashLift's simple 5% pay advances.
+      </p>
+      <EmailCapture variant="full" buttonText="Join Waitlist" client:load />
+    </div>
+  </section>
+</BaseLayout>
