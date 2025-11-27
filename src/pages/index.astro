@@ -128,7 +128,7 @@ const faqItems = [
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-500"></span>
             </span>
-            <span class="text-sm font-medium text-primary-700">Coming Soon to Australia</span>
+            <span class="text-sm font-medium text-primary-700">Coming Soon</span>
           </div>
 
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
@@ -145,14 +145,14 @@ const faqItems = [
           <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 mb-6 max-w-md mx-auto lg:mx-0">
             <label class="block text-sm font-medium text-gray-700 mb-3">How much do you need?</label>
             <div class="mb-4">
-              <input type="range" min="50" max="5000" value="500" step="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-500" id="heroSlider" />
+              <input type="range" min="50" max="5000" value="1000" step="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-500" id="heroSlider" />
               <div class="flex justify-between text-sm text-gray-500 mt-2">
                 <span>$50</span>
-                <span class="text-2xl font-bold text-gray-900" id="heroAmount">$500</span>
+                <span class="text-2xl font-bold text-gray-900" id="heroAmount">$1,000</span>
                 <span>$5,000</span>
               </div>
             </div>
-            <a href="/get-started/" class="block w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-xl text-center transition-colors">
+            <a href="/get-started/" class="hero-cta-link block w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-xl text-center transition-colors">
               See my options →
             </a>
           </div>
@@ -188,11 +188,7 @@ const faqItems = [
                 <div class="bg-white rounded-[2.5rem] overflow-hidden">
                   <div class="bg-gradient-to-b from-primary-500 to-primary-600 pt-10 pb-8 px-5">
                     <div class="flex items-center justify-between mb-4">
-                      <div class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center">
-                        <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                      </div>
+                      <img src="/images/CashLiftLogo_Light.svg" alt="CashLift" class="w-9 h-9 rounded-lg" />
                       <div class="w-9 h-9 bg-white rounded-full flex items-center justify-center text-primary-600 font-semibold text-sm">
                         S
                       </div>
@@ -648,7 +644,7 @@ const faqItems = [
                 <div class="bg-white rounded-[2rem] overflow-hidden">
                   <div class="pt-8 pb-6 px-5">
                     <div class="flex items-center justify-between mb-4">
-                      <div class="w-8 h-8 bg-primary-500 rounded-lg"></div>
+                      <img src="/images/CashLiftLogo.svg" alt="CashLift" class="w-8 h-8 rounded-lg" />
                       <div class="w-8 h-8 bg-gray-100 rounded-full"></div>
                     </div>
                     <p class="text-xs text-gray-500 mb-1">Welcome back, Sarah</p>
@@ -728,11 +724,23 @@ const faqItems = [
 
 <script>
   const slider = document.getElementById('heroSlider') as HTMLInputElement;
-  const amount = document.getElementById('heroAmount');
+  const amountDisplay = document.getElementById('heroAmount');
+  const heroCtaLink = document.querySelector('.hero-cta-link') as HTMLAnchorElement;
 
-  if (slider && amount) {
+  function updateHeroAmount(value: number) {
+    if (amountDisplay) {
+      amountDisplay.textContent = `$${value.toLocaleString()}`;
+    }
+    if (heroCtaLink) {
+      heroCtaLink.href = `/get-started/?amount=${value}`;
+    }
+  }
+
+  if (slider) {
     slider.addEventListener('input', () => {
-      amount.textContent = `$${parseInt(slider.value).toLocaleString()}`;
+      updateHeroAmount(parseInt(slider.value));
     });
+    // Initialize on load
+    updateHeroAmount(parseInt(slider.value));
   }
 </script>
