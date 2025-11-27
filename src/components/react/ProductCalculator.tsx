@@ -1,6 +1,41 @@
 import { useState, useEffect } from 'react';
 import EmailCapture from './EmailCapture';
 
+// Slider glow styles
+const sliderStyles = `
+  .slider-glow {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .slider-glow::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #22c55e;
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2), 0 0 20px rgba(34, 197, 94, 0.4);
+    transition: box-shadow 0.2s ease;
+  }
+  .slider-glow::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.3), 0 0 25px rgba(34, 197, 94, 0.5);
+  }
+  .slider-glow::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: #22c55e;
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2), 0 0 20px rgba(34, 197, 94, 0.4);
+    transition: box-shadow 0.2s ease;
+  }
+  .slider-glow::-moz-range-thumb:hover {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.3), 0 0 25px rgba(34, 197, 94, 0.5);
+  }
+`;
+
 type Step = 'amount' | 'repayment' | 'frequency' | 'results';
 type RepaymentSpeed = 'payday' | 'within2months' | 'needlonger';
 type PayFrequency = 'weekly' | 'fortnightly' | 'monthly';
@@ -294,8 +329,15 @@ export default function ProductCalculator() {
     }
   };
 
+  const getSliderBackground = (value: number, min: number, max: number): string => {
+    const percentage = ((value - min) / (max - min)) * 100;
+    return `linear-gradient(to right, #22c55e ${percentage}%, #e5e7eb ${percentage}%)`;
+  };
+
   return (
-    <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
+    <>
+      <style>{sliderStyles}</style>
+      <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
       {/* Progress indicator */}
       <div className="px-6 pt-6 pb-4">
         <div className="relative flex items-center justify-center">
@@ -347,7 +389,8 @@ export default function ProductCalculator() {
               step="50"
               value={state.amount}
               onChange={(e) => updateAmount(parseInt(e.target.value))}
-              className="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-500"
+              className="slider-glow w-full h-3 rounded-lg appearance-none cursor-pointer"
+              style={{ background: getSliderBackground(state.amount, 50, 5000) }}
             />
             <div className="flex justify-between text-sm text-gray-500 mt-2">
               <span>$50</span>
@@ -678,6 +721,7 @@ export default function ProductCalculator() {
           </button>
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }
